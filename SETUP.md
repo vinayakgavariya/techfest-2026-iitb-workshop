@@ -7,6 +7,15 @@
 This page gets you from nothing to a working copy of the workshop on your own
 laptop. Follow it top to bottom. Every step ends with a check that tells you it worked.
 
+## Pick your path
+
+| | Path | Good for |
+|---|---|---|
+| **A** | 💻 **Install on your laptop** (steps 1 to 9 below) | Everyone who can install Python. Needed to plug your MCP server into Claude Desktop / Cursor in Part 2, Step 6. |
+| **B** | 🌐 **[No install: GitHub Codespaces](#option-b-no-install-github-codespaces)** | Can't install Python (college laptop, no admin rights, setup failed). Runs in your browser; all you need is a free GitHub account. |
+
+Not sure? Try A. If anything goes wrong, switch to B. It takes 2 minutes.
+
 ---
 
 ## 1. Open a terminal
@@ -196,6 +205,39 @@ try it, install one of
 [Cursor](https://cursor.com) or
 [VS Code](https://code.visualstudio.com) beforehand.
 
+## Option B: No install, GitHub Codespaces
+
+A **codespace** is VS Code running in your browser, on a computer in the cloud
+that already has Python (and `pypdf`) set up for this workshop. Nothing to install.
+
+1. **Get a GitHub account** at [github.com/signup](https://github.com/signup) if you don't have one (free; do this before the workshop).
+2. Click this button, then **Create codespace**:
+
+   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/vinayakgavariya/techfest-2026-iitb-workshop?quickstart=1)
+
+3. Wait 1 to 2 minutes. VS Code opens in your browser with `rag.py` already open.
+4. Find the **terminal** at the bottom (if it's hidden: menu ☰ → **Terminal → New Terminal**). It starts in the
+   `techfest-2026-iitb-workshop` folder, so `python3` works right away.
+5. Run the same check as step 5 above:
+
+   ```bash
+   cd 01-rag-from-scratch
+   python3 checkpoints/step5_generation.py
+   ```
+
+   Type `How many casual leaves do I get?` and look for **24 casual leaves**. 🎉
+
+From here, follow the guides exactly as written: edit files in the browser editor,
+run commands in the browser terminal. A few differences from a laptop:
+
+| Topic | In a codespace |
+|---|---|
+| **API key** | Set it in the codespace terminal, same as on a laptop: `export SARVAM_API_KEY=your_key_here`. To have it in every new terminal, add it once as a [Codespaces secret](https://github.com/settings/codespaces) named `SARVAM_API_KEY`, give it access to this repo, then reload the codespace. |
+| **Ollama** | Not available (it runs on your own laptop). Use Sarvam, another hosted API, or offline mode. |
+| **Part 2, Step 6** (Claude Desktop / Cursor) | Those apps run on your laptop and can't reach a server in the cloud. Watch the instructor's demo for this step, or try it later on your own laptop. |
+| **Saving your work** | Files save inside the codespace and are still there when you come back: open [github.com/codespaces](https://github.com/codespaces) and click it. |
+| **Free hours** | Personal GitHub accounts get a monthly free quota of Codespaces hours, plenty for this workshop. The codespace stops by itself after 30 idle minutes; stop or delete it from [github.com/codespaces](https://github.com/codespaces) when you're done. |
+
 ---
 
 ## 🔁 Handy during the workshop
@@ -204,7 +246,7 @@ try it, install one of
 |---|---|
 | Get the latest version of the repo | `git pull` |
 | Undo all my changes to one file and start that file over | `git checkout -- 01-rag-from-scratch/rag.py` |
-| Catch up to the end of a step | copy that step's checkpoint over your file, e.g. `cp checkpoints/step2_embeddings.py rag.py` (Windows: `copy checkpoints\step2_embeddings.py rag.py`) |
+| Skip a step I didn't finish | Just move on. Each unfinished function's *skip-ahead* line runs the finished version for you. |
 | Check which folder I'm in | `pwd` (Windows CMD: `cd`) |
 
 ## ❓ Setup troubleshooting
@@ -219,6 +261,7 @@ try it, install one of
 | `can't open file '.../checkpoints/step5_generation.py'` or `No such file or directory` | You're in the wrong folder. Run `pwd` and `cd` into `techfest-2026-iitb-workshop/01-rag-from-scratch`. |
 | `Indexed 0 chunks` in step 5 | Same thing: run it from **inside** `01-rag-from-scratch`, not from the top folder. |
 | `SSL: CERTIFICATE_VERIFY_FAILED` on macOS (with an API key) | Run `/Applications/Python\ 3.x/Install\ Certificates.command` (use your version number). |
+| Nothing works and the workshop is starting | Switch to **[Option B: Codespaces](#option-b-no-install-github-codespaces)**. It only needs a browser. |
 | `SyntaxError` the moment you run anything | Your Python is too old. Check `python3 --version` and install 3.8+ (step 2). |
 
 ---

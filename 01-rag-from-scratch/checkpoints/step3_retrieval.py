@@ -19,6 +19,45 @@ from collections import Counter
 
 DATA_DIR = "data"
 
+# ---------------------------------------------------------------
+# Skip-ahead helper (given - you don't need to read this).
+# Every function you write starts with a line marked "<- skip-ahead".
+# That line runs the finished version from checkpoints/step5_generation.py,
+# so you can skip any step and the later steps still work.
+# Delete the line when you start that step's TODO: then YOUR code runs.
+# ---------------------------------------------------------------
+FINISHED_FILE = "step5_generation.py"
+_skipped_steps = set()
+_finished_cache = {}
+
+
+def finished(name, step, quiet=False, **closure):
+    """Return the finished version of `name` (e.g. "VectorStore.search") from FINISHED_FILE."""
+    if step not in _skipped_steps and not quiet:
+        _skipped_steps.add(step)
+        print(f"[skip-ahead] step {step} isn't written yet, so {name}() is using the finished "
+              f"code from checkpoints/{FINISHED_FILE}", file=sys.stderr, flush=True)
+    if name in _finished_cache and not closure:
+        return _finished_cache[name]
+    import ast
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "checkpoints", FINISHED_FILE)
+    if not os.path.exists(path):
+        path = os.path.join(here, FINISHED_FILE)  # we're already inside checkpoints/
+    with open(path, encoding="utf-8") as f:
+        node = ast.parse(f.read())
+    for part in name.split("."):
+        node = next(n for n in ast.walk(node)
+                    if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name == part)
+    node.decorator_list = []
+    scope = dict(globals(), **closure) if closure else globals()
+    namespace = {}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), path, "exec"), scope, namespace)
+    if not closure:
+        _finished_cache[name] = namespace[node.name]
+    return namespace[node.name]
+
+
 
 # ---------------------------------------------------------------
 # STEP 1: Load documents and split them into chunks
@@ -143,6 +182,7 @@ def build_index():
 # STEP 4: Augment - put the retrieved chunks into the prompt
 # ---------------------------------------------------------------
 def build_prompt(question, results):
+    return finished("build_prompt", step=4)(question, results)  # <- skip-ahead: delete this line when you start TODO 4
     # TODO 4: number the results from 1 and turn each (score, item) pair into
     #           [1] (source: leave_policy.txt)
     #           <the chunk's text>
@@ -170,6 +210,7 @@ def ask_llm(prompt):
     - LLM_BASE_URL set    -> any OpenAI-compatible server (Ollama, OpenAI, Groq, ...)
     - nothing set         -> returns None (offline mode)
     """
+    return finished("ask_llm", step=5)(prompt)  # <- skip-ahead: delete this line when you start TODO 5a
     if os.environ.get("SARVAM_API_KEY"):
         url = "https://api.sarvam.ai/v1/chat/completions"
         headers = {"api-subscription-key": os.environ["SARVAM_API_KEY"]}
@@ -193,6 +234,7 @@ def ask_llm(prompt):
 
 def answer(store, question, top_k=3):
     """The whole RAG pipeline in three lines: Retrieve -> Augment -> Generate."""
+    return finished("answer", step=5)(store, question, top_k)  # <- skip-ahead: delete this line when you start TODO 5b
     # TODO 5b: retrieve (store.search), augment (build_prompt), generate (ask_llm).
     #          Return a pair: (the LLM's reply, the search results)
     return "TODO: write answer() in step 5", []

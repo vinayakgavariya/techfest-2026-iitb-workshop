@@ -24,6 +24,45 @@ RAG_FILE = "../01-rag-from-scratch/checkpoints/step5_generation.py"
 
 
 # ---------------------------------------------------------------
+# Skip-ahead helper (given - you don't need to read this).
+# Every function you write starts with a line marked "<- skip-ahead".
+# That line runs the finished version from checkpoints/step5_rag_tool.py,
+# so you can skip any step and the later steps still work.
+# Delete the line when you start that step's TODO: then YOUR code runs.
+# ---------------------------------------------------------------
+FINISHED_FILE = "step5_rag_tool.py"
+_skipped_steps = set()
+_finished_cache = {}
+
+
+def finished(name, step, quiet=False, **closure):
+    """Return the finished version of `name` (e.g. "VectorStore.search") from FINISHED_FILE."""
+    if step not in _skipped_steps and not quiet:
+        _skipped_steps.add(step)
+        print(f"[skip-ahead] step {step} isn't written yet, so {name}() is using the finished "
+              f"code from checkpoints/{FINISHED_FILE}", file=sys.stderr, flush=True)
+    if name in _finished_cache and not closure:
+        return _finished_cache[name]
+    import ast
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(here, "checkpoints", FINISHED_FILE)
+    if not os.path.exists(path):
+        path = os.path.join(here, FINISHED_FILE)  # we're already inside checkpoints/
+    with open(path, encoding="utf-8") as f:
+        node = ast.parse(f.read())
+    for part in name.split("."):
+        node = next(n for n in ast.walk(node)
+                    if isinstance(n, (ast.FunctionDef, ast.ClassDef)) and n.name == part)
+    node.decorator_list = []
+    scope = dict(globals(), **closure) if closure else globals()
+    namespace = {}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), path, "exec"), scope, namespace)
+    if not closure:
+        _finished_cache[name] = namespace[node.name]
+    return namespace[node.name]
+
+
+# ---------------------------------------------------------------
 # STEP 1: Talk to an LLM - a chatbot with memory
 # ---------------------------------------------------------------
 def call_llm(messages, tools=None):
@@ -130,6 +169,7 @@ def run_tool(name, arguments):
 # ---------------------------------------------------------------
 def run_agent(messages, max_steps=5):
     """Keep calling the LLM until it answers without asking for a tool."""
+    return finished("run_agent", step=3)(messages, max_steps)  # <- skip-ahead: delete this line when you start TODO 3
     # TODO 3: repeat at most max_steps times:
     #   1. reply = call_llm(messages, TOOLS) and append it to messages
     #   2. if reply has no "tool_calls": return reply["content"]   (we're done!)
@@ -155,6 +195,7 @@ def import_file(path):
 def make_mcp_caller(client, tool_name):
     """Wrap one MCP tool as a normal Python function."""
     def call(**arguments):
+        return finished("make_mcp_caller", step=4)(client, tool_name)(**arguments)  # <- skip-ahead: delete this line when you start TODO 4a
         # TODO 4a: send a "tools/call" request with {"name": tool_name, "arguments": arguments}
         #          using client.request(...), then join the "text" of every block in
         #          result["content"] with newlines and return it.
@@ -164,6 +205,7 @@ def make_mcp_caller(client, tool_name):
 
 def connect_mcp_tools(server_file=MCP_SERVER_FILE):
     """Start the MCP server, ask for its tools and add them to our agent."""
+    return finished("connect_mcp_tools", step=4)(server_file)  # <- skip-ahead: delete this line when you start TODO 4b
     client = import_file(MCP_CLIENT_FILE).MCPClient(server_file)
     client.connect()
     # TODO 4b: for each tool in client.request("tools/list")["tools"]:
@@ -183,6 +225,7 @@ def add_rag_tool():
     store = rag.build_index()
 
     def search_handbook(query):
+        return finished("add_rag_tool.search_handbook", step=5, store=store)(query)  # <- skip-ahead: delete this line when you start TODO 5
         # TODO 5: results = store.search(query, top_k=3) gives (score, item) pairs.
         #         Return one string with "[source] text" for each item, separated by blank lines.
         return "TODO: write search_handbook() in step 5"

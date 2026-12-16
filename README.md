@@ -32,10 +32,10 @@ The parts build on each other. Part 3 brings Part 1 and Part 2 together:
 
 0. Do **[Step 0: Setup](SETUP.md)** once.
 1. Open the part's **README**: one concept per step, with diagrams.
-2. Open the **starter file** (`rag.py`, `server.py` / `client.py`, `agent.py`). It runs from the start; the important parts are `# TODO`.
+2. Open the **starter file** (`rag.py`, `server.py` / `client.py`, `agent.py`). It runs from the start; the important parts are `# TODO`. Each function you write starts with a *skip-ahead* line that runs the finished version, so you delete it when you start that step.
 3. Fill in a step's TODOs, run `python3 <file> <step>`, and compare with the expected output in the guide.
 4. Stuck? Every step has a hidden **💡 Show solution**.
-5. Fell behind? Copy that step's file from `checkpoints/` over your starter file and carry on.
+5. Fell behind? Just move on to the next step: the skip-ahead lines fill in anything you skipped.
 
 ## ✅ Prerequisites
 
@@ -43,6 +43,7 @@ The parts build on each other. Part 3 brings Part 1 and Part 2 together:
 - **git** to download the code (check with `git --version`), or use GitHub's **Download ZIP**
 - A code editor (VS Code, PyCharm, vim, anything)
 - A terminal
+- **No Python and can't install it?** Use GitHub Codespaces in your browser instead (see [SETUP.md](SETUP.md#option-b-no-install-github-codespaces))
 - *Optional:* an LLM API key (e.g. [Sarvam AI](https://indus.sarvam.ai/key-management)) **or** [Ollama](https://ollama.com) running locally. Every part also has an **offline mode**, so a bad WiFi day won't stop you.
 - *Optional:* Claude Desktop, Claude Code, Cursor or VS Code for the last step of Part 2.
 
@@ -54,6 +55,11 @@ PDF step at the end of Part 1, which uses `pip install pypdf`.)
 **New to this? Start with [🧰 Step 0: Setup](SETUP.md).** It walks you through
 installing Python and git, downloading this repo, and checking that it runs, on
 macOS, Windows and Linux (~10 min, best done before the workshop).
+
+**Can't install Python?** Run the whole workshop in your browser instead, free
+with a GitHub account ([details](SETUP.md#option-b-no-install-github-codespaces)):
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/vinayakgavariya/techfest-2026-iitb-workshop?quickstart=1)
 
 Already have Python 3.8+ and git? Then it's just:
 
@@ -70,6 +76,7 @@ Then follow **[Part 1: RAG from Scratch →](01-rag-from-scratch)**
 ```
 techfest-2026-iitb-workshop/
 ├── SETUP.md               ← 🧰 start here: install, clone, check it runs
+├── .devcontainer/         ← config for GitHub Codespaces (no-install option)
 ├── 01-rag-from-scratch/
 │   ├── README.md          ← the step-by-step guide
 │   ├── rag.py             ← ✏️ your starter file (fill in the TODOs)

@@ -63,13 +63,28 @@ Open **[`rag.py`](rag.py)** in your editor. It already runs, but the
 interesting parts are marked `# TODO`. For each step:
 
 1. 📖 Read the idea.
-2. 📝 Fill in that step's TODOs in `rag.py`.
+2. 📝 Delete the step's skip-ahead line(s) and fill in its TODOs in `rag.py`.
 3. ▶️ Run `python3 rag.py <step>` and compare with the expected output.
 4. 💡 Stuck for more than a few minutes? Click **Show solution**.
-5. 🆘 Fell behind? Copy the checkpoint over your file and keep going:
-   `cp checkpoints/step2_embeddings.py rag.py` (on Windows: `copy checkpoints\step2_embeddings.py rag.py`).
+5. 🆘 Fell behind? Skip to the next step (see below).
 
-Each checkpoint is `rag.py` with all steps up to that one filled in.
+### ⏭️ The skip-ahead lines
+
+Every function you'll write starts with one line marked `# <- skip-ahead`, like this:
+
+```python
+def cosine_similarity(a, b):
+    return finished("cosine_similarity", step=3)(a, b)  # <- skip-ahead: delete this line when you start TODO 3a
+```
+
+That line runs the **finished** version from `checkpoints/step5_generation.py`. So `rag.py`
+works from the very first minute, every command in this guide gives the right
+output, and if you skip a step, the later steps still work.
+
+- ✏️ **Starting a TODO? Delete its skip-ahead line first.** From then on, *your* code runs.
+- 👀 While a step still uses the finished version, you'll see a reminder like
+  `[skip-ahead] step 2 isn't written yet ...` in the output.
+- 🆘 **Fell behind?** Just move on to the next step. The skip-ahead lines cover what you missed.
 
 ---
 
@@ -589,7 +604,8 @@ exact code as a tool.
 
 | Problem | Fix |
 |---|---|
-| `Loaded 0 documents` | Either TODO 1a isn't done yet, or you're not running from inside `01-rag-from-scratch/` |
+| `Loaded 0 documents` | You're not running from inside `01-rag-from-scratch/` (or you deleted the skip-ahead line in `load_documents` and haven't finished TODO 1a yet) |
+| Your change makes no difference | The step's skip-ahead line is still there, so the finished version runs instead of yours. Delete it. |
 | `Skipping travel_policy.pdf` | Run `pip install pypdf` (or `python3 -m pip install pypdf`) |
 | `HTTP Error 401/403` | API key missing or wrong. Check `echo $SARVAM_API_KEY` |
 | `Connection refused` with Ollama | Start it with `ollama serve`, and check `LLM_BASE_URL` ends in `/v1` |

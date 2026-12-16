@@ -77,10 +77,26 @@ cd 02-mcp-from-scratch
 ```
 
 Open **[`server.py`](server.py)**. The plumbing is written; the protocol
-logic is marked `# TODO`. For each step: read the idea, fill in the TODOs,
+logic is marked `# TODO`. For each step: read the idea, delete the skip-ahead line(s), fill in the TODOs,
 test by piping JSON into the server, and use **Show solution** if you're stuck.
 
-🆘 Fell behind? `cp checkpoints/step2_initialize.py server.py` (Windows: `copy`) and keep going.
+### ⏭️ The skip-ahead lines
+
+Every function you'll write starts with one line marked `# <- skip-ahead`, like this:
+
+```python
+def handle_initialize(params):
+    return finished("handle_initialize", step=2)(params)  # <- skip-ahead: delete this line when you start TODO 2
+```
+
+That line runs the **finished** version from `checkpoints/step4_tools_call.py`. So `server.py`
+works from the very first minute, every command in this guide gives the right
+output, and if you skip a step, the later steps still work.
+
+- ✏️ **Starting a TODO? Delete its skip-ahead line first.** From then on, *your* code runs.
+- 👀 While a step still uses the finished version, you'll see a reminder like
+  `[skip-ahead] step 2 isn't written yet ...` in the output.
+- 🆘 **Fell behind?** Just move on to the next step. The skip-ahead lines cover what you missed.
 
 Before you start, read the top of `server.py` (5 min). It has three helpers
 that everything else uses:
@@ -554,7 +570,9 @@ if __name__ == "__main__":
 
 ## Step 6: Plug it into a real AI app (5 min)
 
-Now the payoff: a real LLM using **your** tools. Use the **absolute path** to
+Now the payoff: a real LLM using **your** tools.
+
+> 🌐 **In a GitHub Codespace?** Desktop apps on your laptop can't reach a server running in the cloud, so watch the instructor's demo for this step (or try it later on your own laptop). Use the **absolute path** to
 your `server.py` (run `pwd` to get it). Pick whichever app you have:
 
 **Claude Code** (CLI):
@@ -629,7 +647,8 @@ server through this client.
 
 | Problem | Fix |
 |---|---|
-| `TODO: write ... in step N` errors | That's expected: that step's TODO isn't done yet. |
+| `TODO: write ... in step N` errors | You deleted that step's skip-ahead line but haven't finished its TODOs yet. Finish them, or undo the delete. |
+| Your change makes no difference | The step's skip-ahead line is still there, so the finished version runs instead of yours. Delete it. |
 | Host says server disconnected / invalid JSON | Something printed to **stdout**. Use `log()` for everything. |
 | Server seems to hang when you run it alone | That's normal: it's waiting for JSON on stdin. Pipe input in, or press Ctrl+D (Ctrl+Z then Enter on Windows). |
 | Tool doesn't show up in Claude | Use an absolute path, restart the app, and check the app's MCP logs. |

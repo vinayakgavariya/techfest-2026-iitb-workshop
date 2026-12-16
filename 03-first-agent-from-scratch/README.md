@@ -62,10 +62,26 @@ python3 agent.py 1
 
 Open **[`agent.py`](agent.py)**. The boring parts (the HTTP call to the LLM,
 the tool functions, the chat prompt) are written. The agent parts are `# TODO`.
-For each step: read, fill in the TODOs, run `python3 agent.py <step>`, and use
+For each step: read, delete the skip-ahead line(s), fill in the TODOs, run `python3 agent.py <step>`, and use
 **Show solution** if you're stuck.
 
-🆘 Fell behind? `cp checkpoints/step3_agent_loop.py agent.py` (Windows: `copy`) and keep going.
+### ⏭️ The skip-ahead lines
+
+Every function you'll write starts with one line marked `# <- skip-ahead`, like this:
+
+```python
+def run_agent(messages, max_steps=5):
+    return finished("run_agent", step=3)(messages, max_steps)  # <- skip-ahead: delete this line when you start TODO 3
+```
+
+That line runs the **finished** version from `checkpoints/step5_rag_tool.py`. So `agent.py`
+works from the very first minute, every command in this guide gives the right
+output, and if you skip a step, the later steps still work.
+
+- ✏️ **Starting a TODO? Delete its skip-ahead line first.** From then on, *your* code runs.
+- 👀 While a step still uses the finished version, you'll see a reminder like
+  `[skip-ahead] step 2 isn't written yet ...` in the output.
+- 🆘 **Fell behind?** Just move on to the next step. The skip-ahead lines cover what you missed.
 
 ### Pick an LLM
 
@@ -449,7 +465,8 @@ memory that outlives one session, and multiple agents talking to each other.
 
 | Problem | Fix |
 |---|---|
-| `TODO: write ... in step N` | Expected: that step's TODO isn't done yet. |
+| `TODO: write ... in step N` | You deleted that step's skip-ahead line but haven't finished its TODOs yet. Finish them, or undo the delete. |
+| Your change makes no difference | The step's skip-ahead line is still there, so the finished version runs instead of yours. Delete it. |
 | The LLM answers maths itself instead of calling `calculate` | Smaller models do this. Improve the tool description or the system prompt, or try a bigger model. |
 | `HTTP Error 400` mentioning tools | Your model doesn't support tool calling. Try `sarvam-105b` or `llama3.2`. |
 | `FileNotFoundError` in step 4 or 5 | Run from inside `03-first-agent-from-scratch/`: the paths to Part 1 and 2 are relative. |
